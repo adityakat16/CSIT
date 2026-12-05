@@ -1,11 +1,22 @@
-<nav id="nav_bar">    
-    <a href="index.html" id="logo">
-        <img src="Images/csit.png" alt="logo" id="logo">
-    </a>
-    <div class="nav_links">
-        <a href="index.html">Home</a>
-        <a href="events.html">Events</a>
-        <a href="archive.html">Archive</a>
-        <a href="contact.html">Contact Us</a>
+<nav id="nav_bar" aria-label="Main navigation">
+    <div class="nav-brand">
+        <a href="index.html" class="nav-seal" id="logo" aria-label="CSIT home">
+            <img src="Images/csit.png" alt="" id="logo-image">
+        </a>
+        <a href="index.html" class="nav-society-name">
+            <span>Chemical Society of</span>
+            <span>IISER Thiruvananthapuram</span>
+        </a>
     </div>
+    <div class="nav_links" id="primary-navigation">
+        <a href="index.html" data-number="01">Home</a>
+        <a href="events.html" data-number="02">Events</a>
+        <a href="archive.html" data-number="03">Archive</a>
+        <a href="contact.html" data-number="04">Contact Us</a>
+    </div>
+    <button class="nav-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
 </nav>

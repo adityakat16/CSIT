@@ -49,7 +49,49 @@
             return response.text();
         })
         .then(data => {
-            document.getElementById("navbar").innerHTML = data;
+            const navbarHost = document.getElementById("navbar");
+            if (!navbarHost) return;
+
+            navbarHost.innerHTML = data;
+            const nav = navbarHost.querySelector("#nav_bar");
+            const navLinks = nav.querySelector(".nav_links");
+            const menuToggle = nav.querySelector(".nav-menu-toggle");
+            const updateScrollState = () => nav.classList.toggle("is-scrolled", window.scrollY > 24);
+            const currentPage = decodeURIComponent(window.location.pathname.split("/").pop() || "index.html").toLowerCase();
+
+            navLinks.querySelectorAll("a").forEach(link => {
+                const linkPage = decodeURIComponent(new URL(link.href, window.location.href).pathname.split("/").pop()).toLowerCase();
+                if (linkPage === currentPage) link.setAttribute("aria-current", "page");
+            });
+
+            const setMenuOpen = open => {
+                nav.classList.toggle("menu-open", open);
+                document.body.classList.toggle("nav-menu-open", open);
+                menuToggle.setAttribute("aria-expanded", String(open));
+                menuToggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+            };
+
+            menuToggle.addEventListener("click", () => {
+                const open = menuToggle.getAttribute("aria-expanded") !== "true";
+                setMenuOpen(open);
+                if (open) navLinks.querySelector("a").focus();
+            });
+            navLinks.addEventListener("click", event => {
+                if (event.target.closest("a")) setMenuOpen(false);
+            });
+            document.addEventListener("keydown", event => {
+                if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
+                    setMenuOpen(false);
+                    menuToggle.focus();
+                }
+            });
+            window.addEventListener("resize", () => {
+                if (window.innerWidth > 760 && menuToggle.getAttribute("aria-expanded") === "true") {
+                    setMenuOpen(false);
+                }
+            });
+            updateScrollState();
+            window.addEventListener("scroll", updateScrollState, { passive: true });
         })
         .catch(error => {
             console.error("Navbar loading error:", error);
