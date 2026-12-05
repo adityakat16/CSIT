@@ -61,7 +61,7 @@ window.CSIT_EVENTS = [
     time: "Time TBA",
     venue: "Venue TBA",
     dateISO: "2026-11-28",
-    element: "Na", number: 11, icon: "event5",
+    element: "Na", number: 11, colorVar: "--na", icon: "event5",
     elementName: "Sodium", category: "Socials",
     poster: "Images/Events/lowtea.png",
     desc: "Doors open to the public — live demos, safe reactions, and a look inside the labs."

@@ -147,8 +147,10 @@
     function paintPeeks(){
       const next = EVENTS[(current + 1) % EVENTS.length];
       const after = EVENTS[(current + 2) % EVENTS.length];
-      peekA.style.background = `color-mix(in srgb, var(${next.colorVar}) 55%, var(--card))`;
-      peekB.style.background = `color-mix(in srgb, var(${after.colorVar}) 40%, var(--card))`;
+      const nextAccent = window.CSIT_getEventAccent(next);
+      const afterAccent = window.CSIT_getEventAccent(after);
+      peekA.style.background = `color-mix(in srgb, ${nextAccent} 55%, var(--card))`;
+      peekB.style.background = `color-mix(in srgb, ${afterAccent} 40%, var(--card))`;
     }
 
     function setLayerState(layer, state){

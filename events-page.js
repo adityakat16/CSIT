@@ -4,6 +4,9 @@
   const pastEvents = document.getElementById("past-event-list");
   const emptyState = document.getElementById("past-events-empty");
   const periodicGrid = document.getElementById("periodic-grid");
+  const archiveDialog = document.getElementById("archive-event-dialog");
+  const archiveDialogBody = document.getElementById("archive-dialog-body");
+  const archiveDialogClose = document.getElementById("archive-dialog-close");
   const filterButtons = [...document.querySelectorAll(".event-filter")];
 
   if (!highlights || !pastEvents || !emptyState) return;
@@ -256,16 +259,102 @@
     return card;
   }
 
+  function createArchiveCard(event, position) {
+    const card = document.createElement("article");
+    card.className = "event-card archive-event-card";
+    card.id = `event-${position + 1}`;
+    card.dataset.category = (event.category || "").toLowerCase();
+    card.style.setProperty("--event-accent", window.CSIT_getEventAccent(event));
+    card.tabIndex = 0;
+    card.setAttribute("role", "button");
+    card.setAttribute("aria-haspopup", "dialog");
+    card.setAttribute("aria-controls", "archive-event-dialog");
+    card.setAttribute("aria-label", `View details for ${event.title}`);
+
+    const header = document.createElement("div");
+    header.className = "archive-event-header";
+    const date = document.createElement("span");
+    date.className = "archive-event-date";
+    date.textContent = event.dateLabel || event.date;
+    const arrow = document.createElement("span");
+    arrow.className = "archive-event-arrow";
+    arrow.setAttribute("aria-hidden", "true");
+    arrow.textContent = "↗";
+    header.append(date, arrow);
+
+    const poster = document.createElement("div");
+    poster.className = "archive-event-poster";
+    if (event.poster) {
+      const image = document.createElement("img");
+      image.src = event.poster;
+      image.alt = `${event.title} event poster`;
+      image.loading = "lazy";
+      poster.appendChild(image);
+    } else {
+      const placeholder = document.createElement("div");
+      placeholder.className = "archive-event-placeholder";
+      placeholder.textContent = event.title;
+      poster.appendChild(placeholder);
+    }
+
+    const title = document.createElement("h3");
+    title.className = "archive-event-title";
+    title.textContent = event.title;
+    card.append(header, poster, title);
+
+    card.addEventListener("click", () => openArchiveDetails(event, position));
+    card.addEventListener("keydown", (keyEvent) => {
+      if (keyEvent.key === "Enter" || keyEvent.key === " ") {
+        keyEvent.preventDefault();
+        openArchiveDetails(event, position);
+      }
+    });
+    return card;
+  }
+
+  function openArchiveDetails(event, position) {
+    if (!archiveDialog || !archiveDialogBody) return;
+
+    const details = createEventCard(event, position);
+    details.removeAttribute("id");
+    details.classList.add("is-visible");
+    const title = details.querySelector(".event-details h3");
+    title.id = "archive-dialog-title";
+    archiveDialog.setAttribute("aria-labelledby", title.id);
+    archiveDialogBody.replaceChildren(details);
+    archiveDialog.showModal();
+  }
+
+  if (archiveDialogClose && archiveDialog) {
+    archiveDialogClose.addEventListener("click", () => archiveDialog.close());
+    archiveDialog.addEventListener("cancel", (cancelEvent) => {
+      cancelEvent.preventDefault();
+      archiveDialog.close();
+    });
+    archiveDialog.addEventListener("keydown", (keyEvent) => {
+      if (keyEvent.key === "Escape") {
+        keyEvent.preventDefault();
+        archiveDialog.close();
+      }
+    });
+    archiveDialog.addEventListener("click", (clickEvent) => {
+      if (clickEvent.target === archiveDialog) archiveDialog.close();
+    });
+  }
+
   events.forEach((event, position) => {
     const destination = position < 5 ? highlights : pastEvents;
-    destination.appendChild(createEventCard(event, position));
+    const card = position < 5
+      ? createEventCard(event, position)
+      : createArchiveCard(event, position);
+    destination.appendChild(card);
   });
 
   createPeriodicGrid();
   emptyState.hidden = events.length > 5;
 
   function applyFilter(filter) {
-    const cards = [...document.querySelectorAll(".event-card")];
+    const cards = [...document.querySelectorAll("#event-highlights .event-card, #past-event-list .event-card")];
     cards.forEach((card) => {
       const matches = filter === "all" || card.dataset.category === filter;
       card.classList.toggle("filtered-out", !matches);
@@ -294,7 +383,7 @@
     button.addEventListener("click", () => applyFilter(button.dataset.filter));
   });
 
-  const cards = [...document.querySelectorAll(".event-card")];
+  const cards = [...document.querySelectorAll("#event-highlights .event-card, #past-event-list .event-card")];
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     cards.forEach((card) => card.classList.add("is-visible"));
   } else if ("IntersectionObserver" in window) {
