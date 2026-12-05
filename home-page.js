@@ -49,55 +49,6 @@
 
   if (!reduceMotion && periodicCells.length) scheduleRandomBlink();
 
-  const eventStrip = document.getElementById("home-event-strip");
-  if (eventStrip) {
-    const posterOwners = new Map();
-    events.forEach((event, index) => {
-      if (event.poster && !posterOwners.has(event.poster)) {
-        posterOwners.set(event.poster, index);
-      }
-    });
-
-    events
-      .map((event, index) => ({ event, index }))
-      .reverse()
-      .forEach(({ event, index }) => {
-        const card = document.createElement("a");
-        card.className = "home-event-card";
-        card.href = `events.html#event-${index + 1}`;
-        card.style.setProperty("--home-event-accent", window.CSIT_getEventAccent(event));
-
-        const poster = document.createElement("span");
-        poster.className = "home-event-poster";
-        if (event.poster && posterOwners.get(event.poster) === index) {
-          const image = document.createElement("img");
-          image.src = event.poster;
-          image.alt = `${event.title} event poster`;
-          image.loading = "lazy";
-          poster.appendChild(image);
-        } else {
-          poster.classList.add("is-placeholder");
-          const symbol = document.createElement("span");
-          symbol.className = "home-event-poster-symbol";
-          symbol.textContent = event.element || "CSIT";
-          const atomicNumber = document.createElement("span");
-          atomicNumber.className = "home-event-poster-number";
-          atomicNumber.textContent = event.number || "";
-          poster.append(symbol, atomicNumber);
-        }
-
-        const details = document.createElement("span");
-        details.className = "home-event-card-details";
-        const title = document.createElement("strong");
-        title.textContent = event.title;
-        const date = document.createElement("span");
-        date.textContent = event.dateLabel || event.date.split("·")[0].trim();
-        details.append(title, date);
-        card.append(poster, details);
-        eventStrip.appendChild(card);
-      });
-  }
-
   const speakers = new Set(
     events.flatMap((event) => event.speakers || [])
       .map((speaker) => (speaker.name || "").trim().toLowerCase())
