@@ -4,19 +4,11 @@
 
   const events = window.CSIT_EVENTS || [];
   const elements = window.CSIT_PERIODIC_ELEMENTS || [];
-  const eventByNumber = new Map(
-    events.map((event) => {
-      const number = Number(event.number);
-      return [Number.isInteger(number) && number > 0
-        ? number
-        : elements.find((element) => element.symbol === event.element)?.number, event];
-    })
-  );
-  const societySymbols = new Set(["C", "S", "I", "Ti"]);
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const periodicCells = [];
 
   elements.forEach((element) => {
-    const event = eventByNumber.get(element.number);
-    const cell = document.createElement(event ? "a" : "span");
+    const cell = document.createElement("span");
     cell.className = "home-pt-cell";
     cell.style.gridColumn = element.column;
     cell.style.gridRow = element.row;
@@ -29,32 +21,33 @@
     symbol.className = "home-pt-symbol";
     symbol.textContent = element.symbol;
     cell.append(number, symbol);
+    cell.setAttribute("aria-hidden", "true");
+    periodicTable.appendChild(cell);
+    periodicCells.push(cell);
+  });
 
-    if (event) {
-      const eventIndex = events.indexOf(event);
-      cell.classList.add("is-event");
-      cell.href = `events.html#event-${eventIndex + 1}`;
-      cell.dataset.eventTitle = event.title;
-      cell.dataset.eventDate = event.dateLabel || event.date.split("·")[0].trim();
-      cell.dataset.eventVenue = event.venue || "Venue TBA";
-      cell.style.setProperty("--home-event-accent", window.CSIT_getEventAccent(event));
-      cell.setAttribute(
-        "aria-label",
-        `${event.title}, ${element.name}. Open event details.`
+  function scheduleRandomBlink() {
+    window.setTimeout(() => {
+      const availableCells = periodicCells.filter(
+        (cell) => !cell.classList.contains("is-blinking")
       );
-    } else {
-      cell.setAttribute("aria-hidden", "true");
-      if (societySymbols.has(element.symbol)) {
-        cell.classList.add("is-society-letter");
-        cell.style.setProperty(
-          "--sequence",
-          ["C", "S", "I", "Ti"].indexOf(element.symbol)
+      const blinkCount = Math.min(availableCells.length, Math.random() < 0.22 ? 2 : 1);
+
+      for (let index = 0; index < blinkCount; index++) {
+        const randomIndex = Math.floor(Math.random() * availableCells.length);
+        const [cell] = availableCells.splice(randomIndex, 1);
+        cell.classList.add("is-blinking");
+        window.setTimeout(
+          () => cell.classList.remove("is-blinking"),
+          220 + Math.random() * 580
         );
       }
-    }
 
-    periodicTable.appendChild(cell);
-  });
+      scheduleRandomBlink();
+    }, 250 + Math.random() * 1500);
+  }
+
+  if (!reduceMotion && periodicCells.length) scheduleRandomBlink();
 
   const eventStrip = document.getElementById("home-event-strip");
   if (eventStrip) {
@@ -117,7 +110,6 @@
     elements: new Set(events.map((event) => event.element).filter(Boolean)).size
   };
   const statNodes = [...document.querySelectorAll("[data-stat]")];
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function displayStat(node, value) {
     if (reduceMotion) {
@@ -148,27 +140,6 @@
     if (statsSection) statsObserver.observe(statsSection);
   } else {
     statNodes.forEach((node) => displayStat(node, stats[node.dataset.stat] || 0));
-  }
-
-  const hero = document.querySelector(".home-hero");
-  const molecule = document.querySelector(".home-molecule-orbit");
-  if (hero && molecule && !reduceMotion && window.matchMedia("(pointer: fine)").matches) {
-    let frame = 0;
-    hero.addEventListener("pointermove", (event) => {
-      if (frame) return;
-      frame = window.requestAnimationFrame(() => {
-        const bounds = hero.getBoundingClientRect();
-        const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-        const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-        molecule.style.setProperty("--molecule-tilt-x", `${-y * 9}deg`);
-        molecule.style.setProperty("--molecule-tilt-y", `${x * 12}deg`);
-        frame = 0;
-      });
-    }, { passive: true });
-    hero.addEventListener("pointerleave", () => {
-      molecule.style.setProperty("--molecule-tilt-x", "0deg");
-      molecule.style.setProperty("--molecule-tilt-y", "0deg");
-    });
   }
 
   const about = document.getElementById("who-we-are");
