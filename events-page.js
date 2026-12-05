@@ -4,6 +4,9 @@
   const pastEvents = document.getElementById("past-event-list");
   const emptyState = document.getElementById("past-events-empty");
   const periodicGrid = document.getElementById("periodic-grid");
+  const periodicEventDialog = document.getElementById("periodic-event-dialog");
+  const periodicEventDialogCard = document.getElementById("periodic-event-dialog-card");
+  const periodicEventDialogClose = document.getElementById("periodic-event-dialog-close");
   const archiveDialog = document.getElementById("archive-event-dialog");
   const archiveDialogBody = document.getElementById("archive-dialog-body");
   const archiveDialogClose = document.getElementById("archive-dialog-close");
@@ -31,6 +34,28 @@
     const element = (window.CSIT_PERIODIC_ELEMENTS || [])
       .find((entry) => entry.symbol === event.element);
     return element ? element.number : null;
+  }
+
+  function openPeriodicEventDialog(event, eventId, preview) {
+    if (!periodicEventDialog || !periodicEventDialogCard) return false;
+
+    const previewContent = preview.cloneNode(true);
+    previewContent.className = "periodic-event-dialog-preview";
+    previewContent.removeAttribute("aria-hidden");
+
+    const poster = previewContent.querySelector(".periodic-preview-poster");
+    if (poster) poster.alt = `${event.title} event poster`;
+
+    const hint = document.createElement("span");
+    hint.className = "periodic-event-dialog-hint";
+    hint.textContent = "Tap to view event details";
+    previewContent.querySelector(".periodic-preview-details").appendChild(hint);
+
+    periodicEventDialogCard.setAttribute("aria-label", `View details for ${event.title}`);
+    periodicEventDialogCard.dataset.targetEvent = eventId;
+    periodicEventDialogCard.replaceChildren(previewContent);
+    periodicEventDialog.showModal();
+    return true;
   }
 
   function createPeriodicGrid() {
@@ -72,7 +97,8 @@
         const venue = event.venue || "Venue TBA";
         const date = event.dateLabel || event.date.split("·")[0].trim();
 
-        cell.href = `#event-${events.indexOf(event) + 1}`;
+        const eventId = `event-${events.indexOf(event) + 1}`;
+        cell.href = `#${eventId}`;
         cell.classList.add("is-event", upcoming ? "is-upcoming" : "is-past");
         cell.dataset.category = (event.category || "").toLowerCase();
         cell.style.setProperty("--periodic-accent", window.CSIT_getEventAccent(event));
@@ -114,6 +140,12 @@
         previewDetails.append(title, eventDate, eventVenue);
         preview.appendChild(previewDetails);
         cell.append(front, preview);
+        cell.addEventListener("click", (clickEvent) => {
+          if (!window.matchMedia("(max-width: 760px)").matches) return;
+          if (openPeriodicEventDialog(event, eventId, preview)) {
+            clickEvent.preventDefault();
+          }
+        });
       } else {
         cell.setAttribute("role", "img");
         cell.setAttribute("aria-label", `${element.name}, atomic number ${element.number}`);
@@ -339,6 +371,34 @@
     });
     archiveDialog.addEventListener("click", (clickEvent) => {
       if (clickEvent.target === archiveDialog) archiveDialog.close();
+    });
+  }
+
+  if (periodicEventDialog && periodicEventDialogCard) {
+    periodicEventDialogCard.addEventListener("click", () => {
+      const eventId = periodicEventDialogCard.dataset.targetEvent;
+      const target = document.getElementById(eventId);
+      if (!target) return;
+
+      periodicEventDialog.close();
+      window.history.pushState(null, "", `#${eventId}`);
+      target.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+    if (periodicEventDialogClose) {
+      periodicEventDialogClose.addEventListener("click", () => periodicEventDialog.close());
+    }
+    periodicEventDialog.addEventListener("cancel", (cancelEvent) => {
+      cancelEvent.preventDefault();
+      periodicEventDialog.close();
+    });
+    periodicEventDialog.addEventListener("keydown", (keyEvent) => {
+      if (keyEvent.key === "Escape") {
+        keyEvent.preventDefault();
+        periodicEventDialog.close();
+      }
+    });
+    periodicEventDialog.addEventListener("click", (clickEvent) => {
+      if (clickEvent.target === periodicEventDialog) periodicEventDialog.close();
     });
   }
 

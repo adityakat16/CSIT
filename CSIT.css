@@ -446,6 +446,63 @@ main {
   font-size:.67rem;
   line-height:1.35;
 }
+.periodic-event-dialog{
+  width:min(92vw, 380px);
+  max-width:none;
+  max-height:calc(100vh - 24px);
+  margin:auto;
+  padding:52px 14px 14px;
+  overflow:auto;
+  border:1px solid rgba(21,32,24,.3);
+  border-radius:16px;
+  color:var(--green);
+  background:var(--white);
+  box-shadow:0 24px 80px rgba(0,0,0,.3);
+}
+.periodic-event-dialog::backdrop{
+  background:rgba(15,22,18,.58);
+  backdrop-filter:blur(8px);
+}
+.periodic-event-dialog-card{
+  display:block;
+  width:100%;
+  padding:0;
+  border:0;
+  background:transparent;
+  text-align:left;
+  cursor:pointer;
+}
+.periodic-event-dialog-card:focus-visible{
+  outline:2px solid var(--green);
+  outline-offset:4px;
+}
+.periodic-event-dialog-preview{
+  position:relative;
+  display:grid;
+  grid-template-columns:88px minmax(0, 1fr);
+  align-items:center;
+  gap:12px;
+  width:100%;
+  min-height:142px;
+  padding:10px;
+  border:2px solid var(--periodic-accent);
+  border-radius:12px;
+  color:var(--paper);
+  background:var(--green);
+  box-shadow:0 14px 34px rgba(21,32,24,.3);
+}
+.periodic-event-dialog-preview .periodic-preview-poster,
+.periodic-event-dialog-preview .periodic-preview-placeholder{
+  width:88px;
+  height:120px;
+}
+.periodic-event-dialog-hint{
+  color:var(--periodic-accent);
+  font-family:'IBM Plex Mono', monospace;
+  font-size:.62rem;
+  line-height:1.35;
+  text-transform:uppercase;
+}
 @keyframes periodic-event-pulse{
   0%, 100%{box-shadow:0 3px 9px color-mix(in srgb, var(--periodic-accent) 20%, transparent);}
   50%{box-shadow:0 0 0 5px color-mix(in srgb, var(--periodic-accent) 24%, transparent);}
@@ -943,6 +1000,10 @@ main {
   .periodic-element-preview{width:242px; grid-template-columns:78px minmax(0, 1fr); gap:9px;}
   .periodic-preview-poster,
   .periodic-preview-placeholder{width:78px; height:108px;}
+  .periodic-event-dialog{width:calc(100vw - 28px);}
+  .periodic-event-dialog-preview{grid-template-columns:78px minmax(0, 1fr); gap:9px;}
+  .periodic-event-dialog-preview .periodic-preview-poster,
+  .periodic-event-dialog-preview .periodic-preview-placeholder{width:78px; height:108px;}
   .event-controls{align-items:flex-start; margin-bottom:38px;}
   .event-filters{justify-content:flex-start;}
   .event-list:not(:empty)::before{left:12px;}
