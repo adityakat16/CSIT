@@ -106,7 +106,7 @@
         cell.classList.toggle("periodic-preview-up", element.row >= 6);
         cell.setAttribute(
           "aria-label",
-          `${event.title}, ${element.name}, ${date}, ${venue}. Select to jump to event details.`
+          `${event.title}, ${element.name}, ${date}, ${venue}. Select to preview or jump to event details.`
         );
 
         const preview = document.createElement("span");
