@@ -1,13 +1,13 @@
 (function () {
   const elements = window.CSIT_PERIODIC_ELEMENTS || [];
   const roster = [
-    { name: "Maadhav", role: "President", photo: "Images/team/maadhav.jpg", symbol: "Ma" },
-    { name: "Chetan", role: "Secretary", photo: "Images/team/chetan.jpg", symbol: "Ch" },
-    { name: "Ranchanaa", role: "Content", photo: "Images/team/ranchanaa.jpeg", symbol: "Ra" },
-    { name: "Priya", role: "Design", photo: "Images/team/priya.png", symbol: "Pr" },
-    { name: "Aryaman", role: "Outreach", photo: "Images/team/aryaman.jpg", symbol: "Ar" },
-    { name: "Gehna", role: "Merch & Logistics", photo: "Images/team/gehna.jpg", symbol: "Ge" },
-    { name: "Mahalakshmi", role: "Spokesperson", photo: "Images/team/mahalakshmi.jpg", symbol: "Mh" },
+    { name: "Maadhav", role: "President", photo: "Images/Team/maadhav.jpg", symbol: "Ma" },
+    { name: "Chetan", role: "Secretary", photo: "Images/Team/chetan.jpg", symbol: "Ch" },
+    { name: "Ranchanaa", role: "Content", photo: "Images/Team/ranchanaa.jpeg", symbol: "Ra" },
+    { name: "Priya", role: "Design", photo: "Images/Team/priya.png", symbol: "Pr" },
+    { name: "Aryaman", role: "Outreach", photo: "Images/Team/aryaman.jpg", symbol: "Ar" },
+    { name: "Gehna", role: "Merch & Logistics", photo: "Images/Team/gehna.jpg", symbol: "Ge" },
+    { name: "Mahalakshmi", role: "Spokesperson", photo: "Images/Team/mahalakshmi.jpg", symbol: "Mh" },
   ];
   const teamGrid = document.getElementById("team-grid");
   if (!teamGrid) return;
