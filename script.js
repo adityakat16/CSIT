@@ -96,6 +96,23 @@
         .catch(error => {
             console.error("Navbar loading error:", error);
         });
+    const footerHost = document.getElementById("footer");
+    if (footerHost) {
+        fetch("footer.html")
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Footer not found: " + response.status);
+            }
+
+            return response.text();
+        })
+        .then(data => {
+            footerHost.innerHTML = data;
+        })
+        .catch(error => {
+            console.error("Footer loading error:", error);
+        });
+    }
     const canvas = document.getElementById("dots-canvas");
     const EVENTS = window.CSIT_EVENTS || [];
     

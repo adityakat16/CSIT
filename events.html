@@ -2,11 +2,11 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8">
-    <title>Events/CSIT</title>
+    <title>Events</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Official website of the Chemical Society of IISER Thiruvananthapuram (IISER TVM).">
     <link rel="icon" type="image/png" href="Images/csit.png">
-    <meta property="og:title" content="Events | CSIT IISER TVM">
+    <meta property="og:title" content="Events">
     <meta property="og:type"  content="website">
     <meta property="og:image" content="csit.png">
     <meta property="og:description" content="The Chemical Society of IISER TVM.">
@@ -24,13 +24,16 @@
   <body>    
         <div id="navbar"></div>
         <main class="events-page">
-          <header class="events-heading">
+          <header class="events-heading" id="top">
             <p class="events-eyebrow">Chemical Society Of IISER Thiruvananthapuram</p>
             <h1>Events</h1>
           </header>
           <section class="periodic-overview" aria-labelledby="periodic-title">
-            <h2 id="periodic-title">Explore the elements</h2>
-            <p>Highlighted elements mark events. Hover or tap for a preview; select the preview to jump to its details.</p>
+            <div class="editorial-section-heading events-intro-heading">
+              <p class="home-kicker"><span>02</span> · EVENT GUIDE</p>
+              <h2 id="periodic-title">A table of <em>reactions.</em></h2>
+              <p>Highlighted elements mark events. Hover or tap for a preview; select the preview to jump to its details.</p>
+            </div>
             <div class="periodic-grid-shell">
               <div class="periodic-grid" id="periodic-grid" role="group" aria-label="Periodic table of elements and events"></div>
             </div>
@@ -53,6 +56,7 @@
             <p class="past-events-empty" id="past-events-empty" hidden>Events after the first five will appear here as the archive grows.</p>
           </section>
         </main>
+        <div id="footer"></div>
         <dialog class="periodic-event-dialog" id="periodic-event-dialog" aria-label="Event preview">
           <button class="archive-dialog-close" id="periodic-event-dialog-close" type="button" aria-label="Close event preview">×</button>
           <button class="periodic-event-dialog-card" id="periodic-event-dialog-card" type="button"></button>
