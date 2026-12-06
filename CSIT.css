@@ -1379,7 +1379,7 @@ main {
   height:100%;
   padding:clamp(8px, 2.4vw, 32px);
   opacity:.62;
-  filter:blur(1.5px);
+  filter:blur(1px);
   pointer-events:none;
 }
 .home-pt-cell{
