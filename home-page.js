@@ -7,6 +7,76 @@
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const periodicCells = [];
 
+  const latestEventSection = document.getElementById("home-latest-event");
+  const latestEventContent = document.getElementById("home-latest-event-content");
+  if (latestEventSection && latestEventContent) {
+    const datedEvents = events.map((event, position) => {
+      const dateParts = (event.dateISO || "").split("-").map(Number);
+      if (dateParts.length !== 3 || dateParts.some((part) => !Number.isInteger(part))) return null;
+
+      const [year, month, day] = dateParts;
+      const timestamp = Date.UTC(year, month - 1, day);
+      const date = new Date(timestamp);
+      if (
+        date.getUTCFullYear() !== year ||
+        date.getUTCMonth() !== month - 1 ||
+        date.getUTCDate() !== day
+      ) return null;
+
+      return { event, position, timestamp };
+    }).filter(Boolean);
+
+    const latest = datedEvents.sort((first, second) => second.timestamp - first.timestamp)[0];
+    if (latest) {
+      const card = document.createElement("a");
+      card.className = "home-latest-event-card";
+      card.href = `events.html#event-${latest.position + 1}`;
+      card.setAttribute("aria-label", `View details for ${latest.event.title}`);
+
+      const poster = document.createElement("span");
+      poster.className = "home-latest-event-poster";
+      if (latest.event.poster) {
+        const image = document.createElement("img");
+        image.src = latest.event.poster;
+        image.alt = `${latest.event.title} event poster`;
+        image.loading = "lazy";
+        poster.appendChild(image);
+      } else {
+        poster.textContent = latest.event.title;
+      }
+
+      const divider = document.createElement("span");
+      divider.className = "home-latest-event-divider";
+      divider.setAttribute("aria-hidden", "true");
+
+      const details = document.createElement("span");
+      details.className = "home-latest-event-details";
+
+      const meta = document.createElement("span");
+      meta.className = "home-latest-event-meta";
+      meta.textContent = [latest.event.dateLabel || latest.event.date, latest.event.category]
+        .filter(Boolean)
+        .join(" · ");
+
+      const title = document.createElement("span");
+      title.className = "home-latest-event-name";
+      title.textContent = latest.event.title;
+
+      const description = document.createElement("span");
+      description.className = "home-latest-event-description";
+      description.textContent = latest.event.desc || "";
+
+      const action = document.createElement("span");
+      action.className = "home-latest-event-action";
+      action.textContent = "View event details ↗";
+
+      details.append(meta, title, description, action);
+      card.append(poster, divider, details);
+      latestEventContent.replaceChildren(card);
+      latestEventSection.hidden = false;
+    }
+  }
+
   elements.forEach((element) => {
     const cell = document.createElement("span");
     cell.className = "home-pt-cell";

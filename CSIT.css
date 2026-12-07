@@ -720,9 +720,13 @@ main{flex:1 0 auto;}
   width:100%;
   max-width:420px;
   aspect-ratio:3 / 4;
-  overflow:visible;
+  overflow:hidden;
   justify-self:end;
   margin-right:8px;
+  border-radius:10%;
+  background:var(--paper);
+  box-shadow:0 18px 34px rgba(21,32,24,.18);
+  transition:box-shadow .35s ease;
 }
 .event-poster img{
   position:relative;
@@ -731,21 +735,20 @@ main{flex:1 0 auto;}
   width:100%;
   height:100%;
   object-fit:contain;
-  border-radius:10%;
-  box-shadow:0 18px 34px rgba(21,32,24,.18);
-  transform:rotate(-2deg);
-  transition:transform .35s ease, box-shadow .35s ease;
+  transform:none;
+  transition:transform .35s ease;
 }
 .event-card--reverse .event-poster{
   grid-column:3;
   justify-self:start;
   margin:0 0 0 8px;
 }
-.event-card--reverse .event-poster img{transform:rotate(2deg);}
+.event-poster:hover{
+  box-shadow:0 24px 40px rgba(21,32,24,.24);
+}
 .event-poster:hover img,
 .event-poster:hover .event-poster-placeholder{
-  box-shadow:0 24px 40px rgba(21,32,24,.24);
-  transform:rotate(0) translateY(-5px);
+  transform:scale(1.05);
 }
 .event-poster-placeholder{
   position:relative;
@@ -756,15 +759,13 @@ main{flex:1 0 auto;}
   height:100%;
   padding:24px;
   border:1px solid rgba(21,32,24,.16);
-  border-radius:10%;
   color:var(--green);
   background:var(--paper);
-  box-shadow:0 18px 34px rgba(21,32,24,.18);
   font-family:'Fraunces', serif;
   font-size:clamp(1.5rem, 3vw, 2.5rem);
   text-align:center;
-  transform:rotate(-2deg);
-  transition:transform .35s ease, box-shadow .35s ease;
+  transform:none;
+  transition:transform .35s ease;
 }
 .event-details{
   position:relative;
@@ -1431,6 +1432,7 @@ main{flex:1 0 auto;}
   padding:clamp(74px, 9vw, 124px) 0;
   border-bottom:1px solid rgba(21,32,24,.28);
 }
+.home-latest-event[hidden]{display:none;}
 .home-section-heading{max-width:760px;}
 .home-kicker{
   display:flex;
@@ -1458,6 +1460,78 @@ main{flex:1 0 auto;}
   color:#52605A;
   font-size:1.05rem;
   line-height:1.7;
+}
+.home-latest-event .home-section-heading{margin-bottom:30px;}
+.home-latest-event-card{
+  display:grid;
+  grid-template-columns:minmax(190px, .8fr) 2px minmax(0, 1.2fr);
+  align-items:center;
+  gap:clamp(18px, 4vw, 48px);
+  padding:24px 0;
+  color:var(--green);
+  text-decoration:none;
+}
+.home-latest-event-card:focus-visible{
+  outline:3px solid var(--blue);
+  outline-offset:6px;
+}
+.home-latest-event-poster{
+  display:grid;
+  place-items:center;
+  justify-self:center;
+  width:min(100%, 280px);
+  aspect-ratio:3 / 4;
+  overflow:hidden;
+  border-radius:14px;
+  color:var(--paper);
+  background:var(--green);
+  box-shadow:0 18px 34px rgba(21,32,24,.15);
+  font-family:'Fraunces', serif;
+  font-size:1.5rem;
+  text-align:center;
+}
+.home-latest-event-poster img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.home-latest-event-divider{
+  align-self:stretch;
+  background:var(--green);
+}
+.home-latest-event-details{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:14px;
+}
+.home-latest-event-meta,
+.home-latest-event-action{
+  color:var(--blue);
+  font-family:'IBM Plex Mono', monospace;
+  font-size:.75rem;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.home-latest-event-name{
+  font-family:'Fraunces', serif;
+  font-size:clamp(2rem, 4vw, 3.2rem);
+  line-height:1.05;
+}
+.home-latest-event-description{
+  max-width:58ch;
+  color:#52605A;
+  line-height:1.7;
+}
+.home-latest-event-action{
+  margin-top:6px;
+  color:var(--green);
+  transition:color .2s ease, transform .2s ease;
+}
+.home-latest-event-card:hover .home-latest-event-action{
+  color:var(--blue);
+  transform:translateX(4px);
 }
 .home-about-grid{
   display:grid;
@@ -1889,6 +1963,15 @@ main{flex:1 0 auto;}
   .home-section{width:88vw; padding:72px 0;}
   .home-section-heading h2{font-size:clamp(2.2rem, 10vw, 3.3rem);}
   .home-about-lede{font-size:.98rem;}
+  .home-latest-event-card{
+    grid-template-columns:minmax(0, 1fr);
+    gap:18px;
+  }
+  .home-latest-event-poster{justify-self:start; width:min(100%, 240px);}
+  .home-latest-event-divider{width:100%; height:2px;}
+  .home-latest-event-details{gap:12px;}
+  .home-latest-event-name{font-size:clamp(1.8rem, 8vw, 2.6rem);}
+  .home-latest-event-description{font-size:.94rem;}
   .home-about-grid{
     grid-template-columns:1fr;
     gap:28px;

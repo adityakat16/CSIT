@@ -4,10 +4,13 @@
     { name: "Maadhav", role: "President", photo: "Images/Team/maadhav.jpg", symbol: "Ma" },
     { name: "Chetan", role: "Secretary", photo: "Images/Team/chetan.jpg", symbol: "Ch" },
     { name: "Ranchanaa", role: "Content", photo: "Images/Team/ranchanaa.jpeg", symbol: "Ra" },
+    { name: "Joyraj", role: "Events", photo: "Images/Team/joy.jpg", symbol: "Jo" },
     { name: "Priya", role: "Design", photo: "Images/Team/priya.png", symbol: "Pr" },
     { name: "Aryaman", role: "Outreach", photo: "Images/Team/aryaman.jpg", symbol: "Ar" },
+    { name: "Aditya", role: "Web Dev", photo: "Images/Team/aditya.jpeg", symbol: "Ad" },  
     { name: "Gehna", role: "Merch & Logistics", photo: "Images/Team/gehna.jpg", symbol: "Ge" },
     { name: "Mahalakshmi", role: "Spokesperson", photo: "Images/Team/mahalakshmi.jpg", symbol: "Mh" },
+    { name: "Apsara", role: "Consultant PhD", photo: "Images/Team/apsara.jpg", symbol: "Ap" },
   ];
   const teamGrid = document.getElementById("team-grid");
   if (!teamGrid) return;
