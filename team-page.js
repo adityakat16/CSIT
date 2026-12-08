@@ -12,7 +12,7 @@
     { name: "Mahalakshmi", role: "Spokesperson", photo: "Images/Team/mahalakshmi.jpg", symbol: "Mh" },
     { name: "Apsara", role: "Consultant PhD", photo: "Images/Team/apsara.jpg", symbol: "Ap" },
     { name: "Reshma", role: "Consultant PhD", photo: "Images/Team/reshma.jpeg", symbol: "Re" },
-    { name: "Sreetam", role: "Consultant PhD", photo: "Images/Team/sreetam.jpeg", symbol: "sr" },
+    { name: "Sreetam", role: "Consultant PhD", photo: "Images/Team/sreetam.jpeg", symbol: "Sr" },
     { name: "Dr. Rajendra Kurapati", role: "FIC", photo: "Images/Team/khurapati.png", symbol: "Ra" },
   ];
   const teamGrid = document.getElementById("team-grid");
