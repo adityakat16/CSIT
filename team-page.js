@@ -12,12 +12,13 @@
     { name: "Mahalakshmi", role: "Spokesperson", photo: "Images/Team/mahalakshmi.jpg", symbol: "Mh" },
     { name: "Apsara", role: "Consultant PhD", photo: "Images/Team/apsara.jpg", symbol: "Ap" },
     { name: "Reshma", role: "Consultant PhD", photo: "Images/Team/reshma.jpeg", symbol: "Re" },
+    { name: "Sreetam", role: "Consultant PhD", photo: "Images/Team/sreetam.jpeg", symbol: "sr" },
     { name: "Dr. Rajendra Kurapati", role: "FIC", photo: "Images/Team/khurapati.png", symbol: "Ra" },
   ];
   const teamGrid = document.getElementById("team-grid");
   if (!teamGrid) return;
 
-  elements.slice(0, 12).forEach((element, index) => {
+  elements.slice(0, 13).forEach((element, index) => {
     const member = roster[index] || {};
     const card = document.createElement("article");
     card.className = "team-member-card";
