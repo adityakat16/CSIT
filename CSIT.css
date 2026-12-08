@@ -2481,6 +2481,7 @@ main{flex:1 0 auto;}
   align-items:center;
   gap:16px;
   width:min(1060px, calc(100vw - 36px));
+  min-width:0;
   padding:12px 16px;
   border:1px solid rgba(244,238,225,.16);
   border-radius:10px;
@@ -2535,6 +2536,8 @@ main{flex:1 0 auto;}
 .interview-mini-player .interview-player-controls{
   flex-wrap:nowrap;
   gap:7px;
+  min-width:0;
+  width:100%;
   padding:0;
   border:0;
   background:transparent;
@@ -2591,7 +2594,16 @@ main{flex:1 0 auto;}
   .interview-mini-identity{grid-column:1; grid-row:1;}
   .interview-mini-close{grid-column:2; grid-row:1;}
   .interview-mini-player .interview-player-controls{grid-column:1 / -1; grid-row:2;}
-  .interview-mini-player .interview-waveform{flex-basis:100px;}
+  .interview-mini-player .interview-player-controls{
+    flex-wrap:wrap;
+    min-width:0;
+    width:100%;
+  }
+  .interview-mini-player .interview-waveform{
+    flex:1 1 100px;
+    min-width:0;
+    max-width:100%;
+  }
 }
 @media (max-width:420px){
   .interview-player-controls{gap:6px; padding:10px;}
@@ -2599,8 +2611,29 @@ main{flex:1 0 auto;}
   .interview-play-toggle{min-width:38px; width:38px; height:38px;}
   .interview-waveform{flex-basis:100%; order:2;}
   .interview-player-time{margin-left:auto;}
-  .interview-mini-player .interview-waveform{flex-basis:100%;}
-  .interview-mini-player .interview-waveform{order:initial;}
+  .interview-mini-player .interview-player-controls{
+    display:flex;
+    flex-wrap:nowrap;
+    gap:6px;
+    align-items:center;
+  }
+  .interview-mini-player .interview-skip,
+  .interview-mini-player .interview-speed-label{display:none;}
+  .interview-mini-player .interview-play-toggle{flex:0 0 36px; min-width:36px; width:36px;}
+  .interview-mini-player .interview-player-time{
+    flex:0 0 auto;
+    margin:0;
+    font-size:.58rem;
+    white-space:nowrap;
+  }
+  .interview-mini-player .interview-waveform{
+    flex:1 1 0;
+    min-width:0;
+    max-width:100%;
+    gap:1px;
+    order:0;
+  }
+  .interview-mini-player .interview-waveform-bar{min-width:1px;}
 }
 @media (max-width:760px){
   .interviews-main{width:min(92vw, 560px); padding-top:34px;}

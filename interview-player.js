@@ -162,6 +162,8 @@
     });
     audio.addEventListener("durationchange", () => updatePlayer(player));
     audio.addEventListener("timeupdate", () => updatePlayer(player));
+    audio.addEventListener("seeking", () => updatePlayer(player));
+    audio.addEventListener("seeked", () => updatePlayer(player));
     audio.addEventListener("play", () => {
       if (activePlayer && activePlayer !== player) activePlayer.audio.pause();
       activePlayer = player;
@@ -222,7 +224,12 @@
     const player = root && playerForControls(root);
     if (!player) return;
     const bounds = waveform.getBoundingClientRect();
-    const ratio = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
+    const styles = getComputedStyle(waveform);
+    const paddingLeft = parseFloat(styles.paddingLeft) || 0;
+    const paddingRight = parseFloat(styles.paddingRight) || 0;
+    const trackLeft = bounds.left + paddingLeft;
+    const trackWidth = Math.max(1, bounds.width - paddingLeft - paddingRight);
+    const ratio = Math.max(0, Math.min(1, (event.clientX - trackLeft) / trackWidth));
     seekTo(player, ratio * player.audio.duration);
   });
 
