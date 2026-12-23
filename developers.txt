@@ -1,0 +1,9 @@
+SOP for events and team page Editions..\
+Team Page:
+    1. Changes are to be made only in the teampagge.js file.
+    2. Copy Paste the snippet of the new member from an existing member and change the details accordingly.
+
+Events Page:
+    1. Changes are to be made only in the events-data.js file.
+    2. Copy Paste the snippet of the new event from an existing event and change the details accordingly.
+

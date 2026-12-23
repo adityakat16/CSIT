@@ -1,3 +1,99 @@
+    const loader = document.getElementById("csit-loader");
+    if (loader) {
+      const dismissLoader = () => {
+        if (loader.classList.contains("is-hidden")) return;
+        loader.classList.add("is-hidden");
+        const fadeDuration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 450;
+        window.setTimeout(() => document.body.classList.remove("csit-is-loading"), fadeDuration);
+      };
+      const elements = window.CSIT_PERIODIC_ELEMENTS;
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const tileNode = loader.querySelector(".csit-loader-tile");
+      const numberNode = loader.querySelector(".csit-loader-atomic-number");
+      const symbolNode = loader.querySelector(".csit-loader-symbol");
+      const nameNode = loader.querySelector(".csit-loader-name");
+      const statusNode = loader.querySelector(".csit-loader-progress-label span");
+      const percentNode = loader.querySelector(".csit-loader-percent");
+      const progressBar = loader.querySelector(".csit-loader-progress-bar");
+      if (!Array.isArray(elements) || elements.length !== 118) {
+        console.error("Could not start the CSIT loader: periodic element data is unavailable.");
+        if (document.readyState === "complete") {
+          dismissLoader();
+        } else {
+          window.addEventListener("load", dismissLoader, { once: true });
+        }
+      } else {
+        let pageLoaded = document.readyState === "complete";
+        let sequenceComplete = false;
+        let finalLandingScheduled = false;
+        let index = 0;
+        let tileAnimation = null;
+        const renderElement = element => {
+          const progress = Math.round(element.number / elements.length * 100);
+          tileNode.style.setProperty("--loader-glow-opacity", (0.025 + progress * 0.0012).toFixed(3));
+          numberNode.textContent = String(element.number);
+          symbolNode.textContent = element.symbol;
+          nameNode.textContent = element.name;
+          percentNode.textContent = `${progress}%`;
+          progressBar.style.width = `${progress}%`;
+          if (!reducedMotion) {
+            if (tileAnimation) tileAnimation.cancel();
+            tileAnimation = tileNode.animate([
+              { opacity: 0.6, transform: "translateY(3px) scale(0.98)" },
+              { opacity: 1, transform: "translateY(0) scale(1)" }
+            ], { duration: 120, easing: "ease-out" });
+          }
+        };
+        const hideWhenReady = () => {
+          if (pageLoaded && sequenceComplete) {
+            statusNode.textContent = "Ready";
+            dismissLoader();
+          }
+        };
+        const landOnFinalElement = () => {
+          if (!pageLoaded || index !== elements.length - 2 || finalLandingScheduled) return;
+          finalLandingScheduled = true;
+          window.setTimeout(() => {
+            index = elements.length - 1;
+            renderElement(elements[index]);
+            window.setTimeout(() => {
+              sequenceComplete = true;
+              hideWhenReady();
+            }, 550);
+          }, 420);
+        };
+
+        if (reducedMotion) {
+          renderElement(elements[elements.length - 1]);
+          sequenceComplete = true;
+        } else {
+          renderElement(elements[index]);
+          const advanceElement = () => {
+            index += 1;
+            renderElement(elements[index]);
+            if (index === elements.length - 2) {
+              landOnFinalElement();
+              return;
+            }
+
+            const number = index + 1;
+            const delay = number <= 108 ? 8 : 32 + (number - 108) * 16;
+            window.setTimeout(advanceElement, delay);
+          };
+          window.setTimeout(advanceElement, 8);
+        }
+
+        if (!pageLoaded) {
+          window.addEventListener("load", () => {
+            pageLoaded = true;
+            landOnFinalElement();
+            hideWhenReady();
+          }, { once: true });
+        }
+        hideWhenReady();
+      }
+    }
+
     const pointerRoot = document.documentElement;
     if (window.matchMedia("(pointer: fine)").matches) {
       let pointerX = 0;
