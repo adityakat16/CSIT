@@ -21,19 +21,26 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   </head>
 
-  <body class="csit-is-loading">
-        <div class="csit-loader" id="csit-loader" aria-hidden="true">
-          <div class="csit-loader-content">
-            <div class="csit-loader-tile">
-              <span class="csit-loader-atomic-number">1</span>
-              <strong class="csit-loader-symbol">H</strong>
-              <span class="csit-loader-name">Hydrogen</span>
-            </div>
-            <div class="csit-loader-progress">
-              <div class="csit-loader-progress-label"><span>Page loading</span><strong class="csit-loader-percent">1%</strong></div>
-              <div class="csit-loader-progress-track"><span class="csit-loader-progress-bar"></span></div>
-            </div>
+  <body>
+        <div id="csit-loader" class="is-done" role="status" aria-live="polite">
+          <div class="csit-atom" aria-hidden="true">
+            <svg viewBox="-120 -120 240 240">
+              <g>
+                <ellipse class="csit-orbit" style="--d:.5s" rx="100" ry="38" pathLength="1"/>
+                <circle class="e1" r="4" opacity="0"><set attributeName="opacity" to="1" begin="1s" fill="freeze"/><animateMotion dur="2.6s" begin="1s" repeatCount="indefinite" path="M100 0A100 38 0 1 1 -100 0A100 38 0 1 1 100 0Z"/></circle>
+              </g>
+              <g transform="rotate(60)">
+                <ellipse class="csit-orbit" style="--d:.7s" rx="100" ry="38" pathLength="1"/>
+                <circle class="e2" r="5" opacity="0"><set attributeName="opacity" to="1" begin="1.2s" fill="freeze"/><animateMotion dur="3.2s" begin="1.2s" repeatCount="indefinite" path="M100 0A100 38 0 1 1 -100 0A100 38 0 1 1 100 0Z"/></circle>
+              </g>
+              <g transform="rotate(120)">
+                <ellipse class="csit-orbit" style="--d:.9s" rx="100" ry="38" pathLength="1"/>
+                <circle class="e3" r="4" opacity="0"><set attributeName="opacity" to="1" begin="1.4s" fill="freeze"/><animateMotion dur="3.8s" begin="1.4s" repeatCount="indefinite" path="M100 0A100 38 0 1 1 -100 0A100 38 0 1 1 100 0Z"/></circle>
+              </g>
+            </svg>
+            <div class="csit-nucleus"><img src="Images/csit.png" alt=""></div>
           </div>
+          <span class="csit-sr">Loading</span>
         </div>
         <div id="navbar"></div>
         <main class="events-page">
