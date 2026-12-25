@@ -8,6 +8,20 @@
     <meta name="theme-color" content="#152018">
     <link rel="icon" type="image/png" href="Images/csit.png">
     <link rel="stylesheet" href="CSIT.css">
+    <script>
+      (() => {
+        try {
+          const startedAt = window.sessionStorage.getItem("csit-navigation-loading");
+          window.sessionStorage.removeItem("csit-navigation-loading");
+          const elapsed = Date.now() - Number(startedAt);
+          if (startedAt !== null && elapsed >= 0 && elapsed < 10000) {
+            document.documentElement.classList.add("csit-loading");
+          }
+        } catch (error) {
+          console.error("Could not restore the page transition loader.", error);
+        }
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,560;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">

@@ -4,10 +4,10 @@
       const body = document.body;
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const minimumVisibleTime = reducedMotion ? 350 : 1800;
-      let loaderStarted = false;
+      let loaderStarted = root.classList.contains("csit-loading");
       let pageReady = document.readyState !== "loading";
       let loaderClosed = false;
-      let loaderStartedAt = 0;
+      let loaderStartedAt = loaderStarted ? performance.now() : 0;
       let loaderDelay = 0;
       let closeTimer = 0;
       let failsafeTimer = 0;
@@ -45,6 +45,12 @@
         failsafeTimer = window.setTimeout(finishLoader, 8000);
       };
 
+      if (loaderStarted) {
+        body.classList.add("csit-is-loading");
+        loader.classList.remove("is-done");
+        failsafeTimer = window.setTimeout(finishLoader, 8000);
+      }
+
       if (!pageReady) {
         window.addEventListener("DOMContentLoaded", () => {
           pageReady = true;
@@ -54,7 +60,9 @@
           }
           finishWhenReady();
         }, { once: true });
-        loaderDelay = window.setTimeout(startLoader, 500);
+        if (!loaderStarted) loaderDelay = window.setTimeout(startLoader, 500);
+      } else if (loaderStarted) {
+        finishWhenReady();
       }
 
       document.addEventListener("click", event => {
@@ -81,6 +89,11 @@
         window.clearTimeout(loaderDelay);
         window.clearTimeout(closeTimer);
         window.clearTimeout(failsafeTimer);
+        try {
+          window.sessionStorage.setItem("csit-navigation-loading", String(Date.now()));
+        } catch (error) {
+          console.error("Could not preserve the loader during page navigation.", error);
+        }
         loaderStarted = true;
         loaderClosed = false;
         root.classList.add("csit-loading");

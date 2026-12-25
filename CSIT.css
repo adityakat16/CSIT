@@ -51,7 +51,7 @@ body.csit-is-loading{overflow:hidden;}
   inset:0;
   display:grid;
   place-items:center;
-  background:var(--loader-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='90'%3E%3Cpath d='M26 0L52 15V45L26 60L0 45V15ZM26 60V90' fill='none' stroke='%23f3eedc' stroke-opacity='.07'/%3E%3C/svg%3E") 0 0/60px 104px;
+  background:var(--loader-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='90' viewBox='0 0 104 90'%3E%3Cg fill='none' stroke='%23f4eee1' stroke-opacity='.045' stroke-width='1'%3E%3Cpath d='M26 2 50 16v28L26 58 2 44V16zM78 30l24 14v28L78 86 54 72V44zM78 2l24 14'/%3E%3C/g%3E%3C/svg%3E") 0 0/120px 104px;
   opacity:0;
   visibility:hidden;
   pointer-events:none;
@@ -62,6 +62,7 @@ html.csit-loading #csit-loader{
   opacity:1;
   visibility:visible;
   pointer-events:auto;
+  transition:opacity .5s ease, visibility 0s;
 }
 #csit-loader.is-done{
   opacity:0;
