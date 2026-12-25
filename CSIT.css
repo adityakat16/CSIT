@@ -119,8 +119,14 @@ html.csit-loading #csit-loader{
 }
 @keyframes csit-breathe{0%,100%{transform:scale(1);}50%{transform:scale(1.06);}}
 #csit-loader.is-leaving .csit-orbit,
-#csit-loader.is-leaving .csit-nucleus{animation:none;}
-#csit-loader.is-leaving .csit-orbit{stroke-dashoffset:0;}
+#csit-loader.is-leaving .csit-nucleus,
+html.csit-navigation-loading #csit-loader .csit-orbit,
+html.csit-navigation-loading #csit-loader .csit-nucleus{animation:none;}
+#csit-loader.is-leaving .csit-orbit,
+html.csit-navigation-loading #csit-loader .csit-orbit{stroke-dashoffset:0;}
+html.csit-navigation-loading #csit-loader .csit-nucleus{clip-path:none;opacity:1;}
+#csit-loader.is-leaving circle,
+html.csit-navigation-loading #csit-loader circle{display:none;}
 @media (prefers-reduced-motion:reduce){
   #csit-loader{transition-duration:.15s;}
   .csit-orbit{animation:none;stroke-dashoffset:0;}

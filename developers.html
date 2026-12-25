@@ -21,6 +21,7 @@
           const elapsed = Date.now() - Number(startedAt);
           if (startedAt !== null && elapsed >= 0 && elapsed < 10000) {
             document.documentElement.classList.add("csit-loading");
+            document.documentElement.classList.add("csit-navigation-loading");
           }
         } catch (error) {
           console.error("Could not restore the page transition loader.", error);

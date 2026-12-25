@@ -11,6 +11,7 @@
       let loaderDelay = 0;
       let closeTimer = 0;
       let failsafeTimer = 0;
+      let cleanupTimer = 0;
 
       const finishLoader = () => {
         if (loaderClosed || !loaderStarted) return;
@@ -18,10 +19,14 @@
         window.clearTimeout(closeTimer);
         window.clearTimeout(failsafeTimer);
         loader.classList.add("is-done");
-        window.setTimeout(() => {
+        const transitionTime = reducedMotion ? 150 : 500;
+        cleanupTimer = window.setTimeout(() => {
           root.classList.remove("csit-loading");
           body.classList.remove("csit-is-loading");
-        }, reducedMotion ? 150 : 500);
+          cleanupTimer = window.setTimeout(() => {
+            root.classList.remove("csit-navigation-loading");
+          }, transitionTime);
+        }, transitionTime);
       };
 
       const finishWhenReady = () => {
@@ -89,6 +94,7 @@
         window.clearTimeout(loaderDelay);
         window.clearTimeout(closeTimer);
         window.clearTimeout(failsafeTimer);
+        window.clearTimeout(cleanupTimer);
         try {
           window.sessionStorage.setItem("csit-navigation-loading", String(Date.now()));
         } catch (error) {
@@ -108,10 +114,12 @@
         window.clearTimeout(loaderDelay);
         window.clearTimeout(closeTimer);
         window.clearTimeout(failsafeTimer);
+        window.clearTimeout(cleanupTimer);
         loaderClosed = true;
         loader.classList.add("is-done");
         loader.classList.remove("is-leaving");
         root.classList.remove("csit-loading");
+        root.classList.remove("csit-navigation-loading");
         body.classList.remove("csit-is-loading");
       });
     }
