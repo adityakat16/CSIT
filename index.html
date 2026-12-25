@@ -18,11 +18,17 @@
       (() => {
         try {
           const startedAt = window.sessionStorage.getItem("csit-navigation-loading");
+          const animationStartedAt = window.sessionStorage.getItem("csit-navigation-animation-time");
           window.sessionStorage.removeItem("csit-navigation-loading");
+          window.sessionStorage.removeItem("csit-navigation-animation-time");
           const elapsed = Date.now() - Number(startedAt);
           if (startedAt !== null && elapsed >= 0 && elapsed < 10000) {
             document.documentElement.classList.add("csit-loading");
             document.documentElement.classList.add("csit-navigation-loading");
+            const animationTime = Number(animationStartedAt);
+            if (animationStartedAt !== null && Number.isFinite(animationTime)) {
+              document.documentElement.dataset.csitSvgClock = String(animationTime + elapsed - performance.now());
+            }
           }
         } catch (error) {
           console.error("Could not restore the page transition loader.", error);

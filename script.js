@@ -4,6 +4,16 @@
       const body = document.body;
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const minimumVisibleTime = reducedMotion ? 350 : 1800;
+      const svgClockOffset = Number(root.dataset.csitSvgClock);
+      if (root.dataset.csitSvgClock !== undefined) {
+        const svg = loader.querySelector("svg");
+        if (svg && Number.isFinite(svgClockOffset)) {
+          svg.setCurrentTime(Math.max(0, (svgClockOffset + performance.now()) / 1000));
+        } else {
+          console.error("Could not resume the loader's orbital animation.");
+        }
+        delete root.dataset.csitSvgClock;
+      }
       let loaderStarted = root.classList.contains("csit-loading");
       let pageReady = document.readyState !== "loading";
       let loaderClosed = false;
@@ -97,6 +107,7 @@
         window.clearTimeout(cleanupTimer);
         try {
           window.sessionStorage.setItem("csit-navigation-loading", String(Date.now()));
+          window.sessionStorage.setItem("csit-navigation-animation-time", String(performance.now()));
         } catch (error) {
           console.error("Could not preserve the loader during page navigation.", error);
         }
